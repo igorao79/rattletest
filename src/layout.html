@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>GENESIS • Лаборатория эволюции</title><style>@@style.css@@</style></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" id="mark"></svg>GENESIS</div>
+ <nav>
+  <button id="sim" class="on" data-i="orbit">Симуляция</button>
+  <button id="tree" data-i="tree">Древо жизни</button>
+  <button id="compare" data-i="split">Сравнение</button>
+ </nav>
+ <div class="actions"><button id="help" data-i="help" title="Как играть"></button><button id="settings" data-i="sliders" title="Параметры мира"></button><span class="rule"></span><button id="new" data-i="plus" title="Новый мир">Новый мир</button></div>
+</header>
+<main>
+ <canvas id="lens" aria-label="Микроскоп. Нажмите на организм, чтобы изучить его." tabindex="0"></canvas>
+ <div id="shade"></div>
+ <div id="title"><div class="line"><span class="pulse"></span><span id="state">В реальном времени</span></div>
+ <h1 id="name">Эдем-01</h1><div id="cycle"></div></div>
+ <div id="divide" hidden></div>
+ <div id="labels" hidden><button id="aWorld"></button><button id="bWorld"></button></div>
+ <div id="tools" class="glass">
+  <button class="picked" data-i="cursor" data-tool="select" aria-label="Изучить организм" data-tip="Изучить · 1"></button>
+  <button data-i="hand" data-tool="pan" aria-label="Перемещать" data-tip="Перемещать · 2"></button>
+  <span class="rule"></span>
+  <button data-i="cell" data-tool="seed" aria-label="Добавить организм" data-tip="Добавить организм · 3"></button>
+  <button data-i="feed" data-tool="feed" aria-label="Внести пищу" data-tip="Внести пищу · 4"></button>
+  <button data-i="dna" data-tool="change" aria-label="Изменить ген" data-tip="Изменить ген · 5"></button>
+  <button data-i="eraser" data-tool="erase" aria-label="Удалить" data-tip="Удалить · 6"></button>
+ </div>
+ <div id="seedPicker" class="glass" hidden></div>
+ <aside id="stats" class="glass">
+  <div class="row"><b>Популяция</b><button class="small" data-i="up" id="fold" title="Свернуть или развернуть"></button></div>
+  <div id="numbers"><strong id="total"></strong><span id="growth"></span></div>
+  <div id="expand"><canvas id="plot" width="440" height="114"></canvas>
+   <div class="row sub"><b>Виды</b><span id="num"></span></div>
+   <div id="rows"></div>
+   <div id="mutations" class="row"></div>
+  </div>
+ </aside>
+ <aside id="cell" class="glass" hidden></aside>
+ <div id="zoom" class="glass"><button id="less" data-i="minus" title="Отдалить"></button><button id="level" title="Исходный масштаб">100%</button><button id="more" data-i="plus" title="Приблизить"></button><span class="rule"></span><button data-i="fit" id="fit" title="Показать весь мир"></button></div>
+ <div id="transport" class="glass">
+  <button id="back" data-i="back" title="Вернуться к прошлому снимку"></button>
+  <button id="pause" aria-label="Пауза"></button>
+  <button id="next" data-i="step" title="На один такт вперёд"></button>
+  <span class="rule"></span>
+  <div id="speeds"><button>0.5×</button><button class="picked">1×</button><button>2×</button><button>5×</button><button>10×</button></div>
+ </div>
+ <button id="fork" data-i="fork">Разделить мир</button>
+ <div id="notice" hidden></div>
+</main>
+<dialog id="dialog" class="glass"><div class="row"><h2 id="heading"></h2><button id="close" data-i="close" title="Закрыть"></button></div><section id="content"></section></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+@@world.js@@
+@@lens.js@@
+@@lab.js@@
+</script></body></html>

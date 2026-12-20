@@ -1,0 +1,54 @@
+#![dialect(Rust)]
+// A genome contains eight 2-bit instructions and four 4-bit traits.
+// Instructions: 0 photosynthesis, 1 search, 2 graze, 3 rest.
+// Traits: motility, pigment, uptake and longevity.
+pub fn gene(dna: u32, slot: u32) -> u32 {
+    return (dna >> (16 + (slot % 4) * 4)) & 15;
+}
+
+pub fn opcode(dna: u32, age: u32) -> u32 {
+    return (dna >> ((age / 8 % 8) * 2)) & 3;
+}
+
+pub fn mutate(dna: u32, roll: u32, percent: u32) -> u32 {
+    if roll % 100 < percent {
+        return dna ^ (1 << ((roll / 100) % 32));
+    }
+    return dna;
+}
+
+pub fn thrust(dna: u32, age: u32) -> u32 {
+    let mut drive = 9 + gene(dna, 0);
+    let op = opcode(dna, age);
+    if op == 1 { drive *= 2; }
+    if op == 3 { drive /= 3; }
+    return drive;
+}
+
+pub fn harvest(dna: u32, age: u32, food: u32) -> u32 {
+    let mut take = 1;
+    if opcode(dna, age) == 2 { take += 4 + gene(dna, 2) / 2; }
+    if take > food { return food; }
+    return take;
+}
+
+// Return the energy budget before fission. Zero means death.
+pub fn budget(dna: u32, age: u32, energy: u32, light: u32, intake: u32, crowd: u32) -> u32 {
+    if age >= 720 + gene(dna, 3) * 48 { return 0; }
+    let op = opcode(dna, age);
+    let mut gain = 0;
+    if op == 0 { gain = (10 + gene(dna, 1)) * light / 100; }
+    let mut cost = 3 + thrust(dna, age) / 10 + crowd;
+    if op == 3 { cost = 2 + crowd; }
+    let available = energy + gain + intake * 3;
+    if available <= cost { return 0; }
+    if available - cost > 3200 { return 3200; }
+    return available - cost;
+}
+
+pub fn offspring(dna: u32, age: u32, energy: u32, crowd: u32) -> u32 {
+    if age >= 110 && energy >= 2200 + 20 * gene(dna, 3) && crowd < 6 {
+        return energy / 2;
+    }
+    return 0;
+}
